@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>绿色星球小卫士 - 趣味环保科普</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind Custom Configuration for Animations and Font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sky: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                        },
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                        'wiggle': 'wiggle 1s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+        
+        .font-kids {
+            font-family: 'ZCOOL KuaiLe', 'Noto Sans SC', sans-serif;
+        }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f0fdf4; /* emerald-50 */
+        }
+        /* 能量收集飘浮动画 */
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(1.2); opacity: 0; }
+        }
+        .float-particle {
+            animation: floatUp 1.2s ease-out forwards;
+        }
+        /* 闪闪发光的热点 */
+        .hotspot-glow {
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.8);
+        }
+    </style>
+</head>
+<body class="text-slate-800 selection:bg-emerald-200 overflow-x-hidden">
+
+    <!-- 顶部导航栏 -->
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-sm border-b border-emerald-100 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2">
+                <span class="text-3xl animate-spin-slow inline-block">🌍</span>
+                <span class="text-2xl font-bold text-emerald-600 font-kids tracking-wide">绿色星球小卫士</span>
+            </a>
+            <nav class="hidden md:flex space-x-6 text-lg font-medium">
+                <a href="#resource-zone" class="text-slate-600 hover:text-emerald-600 transition-colors">🗺️ 画卷探索馆</a>
+                <a href="#rules-zone" class="text-slate-600 hover:text-emerald-600 transition-colors">💡 5R环保法</a>
+                <a href="#action-zone" class="text-slate-600 hover:text-emerald-600 transition-colors">🏃‍♂️ 环保大作战</a>
+                <a href="#quiz-zone" class="text-slate-600 hover:text-emerald-600 transition-colors">🏆 卫士大闯关</a>
+            </nav>
+            <div class="flex items-center space-x-3">
+                <span class="bg-emerald-100 text-emerald-700 text-sm font-semibold px-3 py-1 rounded-full flex items-center gap-1">
+                    🎒 探索: <span id="explorer-progress">0/12</span>
+                </span>
+                <span class="bg-amber-100 text-amber-700 text-sm font-semibold px-3 py-1 rounded-full flex items-center gap-1">
+                    🏅 积分: <span id="user-score">0</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄横幅 (Hero Section) -->
+    <section class="relative bg-gradient-to-b from-sky-100 to-emerald-50 py-12 md:py-16 px-4 text-center overflow-hidden">
+        <div class="absolute top-8 left-8 text-5xl opacity-20 animate-bounce-slow">☁️</div>
+        <div class="absolute top-16 right-12 text-4xl opacity-20 animate-wiggle">🎈</div>
+        <div class="absolute bottom-4 left-1/4 text-5xl opacity-10">🌳</div>
+
+        <div class="max-w-3xl mx-auto relative z-10">
+            <span class="inline-block bg-emerald-200 text-emerald-800 text-sm font-bold px-4 py-1 rounded-full mb-3 font-kids tracking-wider shadow-sm">
+                👋 HELLO！快来点亮你的环保能量图鉴！
+            </span>
+            <h1 class="text-3xl md:text-5xl font-bold text-emerald-600 font-kids leading-tight mb-4 drop-shadow-sm">
+                点击画卷物品，寻找环保能量！
+            </h1>
+            <p class="text-base md:text-lg text-slate-600 mb-6 max-w-xl mx-auto">
+                我们在<b>家里</b>、<b>街上</b>和<b>户外</b>藏了许多神奇的自然资源和能源。看准图画中闪闪发光的小圆圈，动手点点看！
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <a href="#resource-zone" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-base px-6 py-3 rounded-full shadow-lg transition-all transform hover:-translate-y-0.5 text-center font-kids">
+                    🗺️ 去看互动大画卷
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第一板块：情境探索沙盘馆 (画卷版本) -->
+    <section id="resource-zone" class="py-12 px-4 max-w-6xl mx-auto">
+        <div class="text-center mb-6">
+            <h2 class="text-2xl md:text-3xl font-bold text-emerald-600 font-kids flex justify-center items-center gap-2">
+                <span>🎨</span> 生活资源场景画卷
+            </h2>
+            <p class="text-slate-500 mt-1 text-sm md:text-base">切换不同场景，直接点击画面里的物品寻找惊喜！</p>
+        </div>
+
+        <!-- 场景切换 Tab 控制器 -->
+        <div class="flex justify-center gap-2 mb-6 max-w-md mx-auto bg-emerald-100/60 p-1.5 rounded-2xl border border-emerald-200/50 text-sm md:text-base">
+            <button onclick="switchScene('home')" id="tab-home" class="scene-tab flex-1 py-2 rounded-xl font-bold font-kids transition-all flex items-center justify-center gap-1 shadow-sm bg-emerald-500 text-white">
+                <span>🏡 在家中</span>
+            </button>
+            <button onclick="switchScene('street')" id="tab-street" class="scene-tab flex-1 py-2 rounded-xl font-bold font-kids transition-all flex items-center justify-center gap-1 text-slate-600 hover:bg-emerald-50">
+                <span>🛣️ 街道上</span>
+            </button>
+            <button onclick="switchScene('outdoor')" id="tab-outdoor" class="scene-tab flex-1 py-2 rounded-xl font-bold font-kids transition-all flex items-center justify-center gap-1 text-slate-600 hover:bg-emerald-50">
+                <span>🌲 在户外</span>
+            </button>
+        </div>
+
+        <!-- 场景画卷图片容器 -->
+        <div class="relative bg-white border-4 border-emerald-100 rounded-3xl p-4 shadow-xl overflow-hidden mb-6 transition-all">
+            
+            <!-- 场景一：🏡 在家中 画卷 -->
+            <div id="scene-container-home" class="scene-content relative w-full aspect-[16/9] md:aspect-[2.4/1] rounded-2xl overflow-hidden border border-emerald-100/50 bg-amber-50/20">
+                <!-- 家中背景插画 (SVG) -->
+                <svg class="absolute inset-0 w-full h-full" viewBox="0 0 800 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- 墙面 -->
+                    <rect width="800" height="350" fill="#FEF3C7" opacity="0.3"/>
+                    <rect y="280" width="800" height="70" fill="#E2E8F0" /> <!-- 地板 -->
+                    <rect y="270" width="800" height="10" fill="#CBD5E1" /> <!-- 踢脚线 -->
+                    <!-- 窗户 -->
+                    <rect x="330" y="30" width="140" height="120" rx="10" fill="#93C5FD" stroke="#64748B" stroke-width="6"/>
+                    <line x1="400" y1="30" x2="400" y2="150" stroke="#64748B" stroke-width="4"/>
+                    <line x1="330" y1="90" x2="470" y2="90" stroke="#64748B" stroke-width="4"/>
+                    <!-- 窗外小树和太阳 -->
+                    <circle cx="360" cy="60" r="12" fill="#FBBF24"/>
+                    <path d="M 440 150 L 440 120 L 420 120 L 450 90 L 480 120 L 460 120 L 460 150 Z" fill="#34D399"/>
+                    <!-- 绿植 -->
+                    <path d="M 50 280 L 70 280 L 65 210 Q 60 190 35 200 Q 55 210 60 230 Z" fill="#10B981"/>
+                    <path d="M 70 280 L 90 280 L 85 190 Q 95 170 115 185 Q 95 195 90 220 Z" fill="#047857"/>
+                    <rect x="55" y="275" width="25" height="30" rx="5" fill="#D97706"/>
+                </svg>
+
+                <!-- 交互物品：1. 电视机 -->
+                <div class="absolute left-[15%] top-[40%] group">
+                    <button onclick="selectItem('home_tv', this)" class="relative p-3 bg-white hover:bg-amber-100 rounded-2xl shadow-md border border-amber-300 transition-all transform hover:scale-110 flex flex-col items-center">
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-amber-400 rounded-full animate-ping opacity-75"></span>
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-amber-400 rounded-full flex items-center justify-center text-[10px] text-white font-bold hotspot-glow">💡</span>
+                        <span class="text-4xl md:text-5xl">📺</span>
+                        <span class="text-[10px] md:text-xs font-bold text-amber-700 mt-1 font-kids">电视机</span>
+                    </button>
+                </div>
+
+                <!-- 交互物品：2. 花洒 -->
+                <div class="absolute left-[45%] top-[50%] group">
+                    <button onclick="selectItem('home_water', this)" class="relative p-3 bg-white hover:bg-sky-100 rounded-2xl shadow-md border border-sky-300 transition-all transform hover:scale-110 flex flex-col items-center">
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-sky-400 rounded-full animate-ping opacity-75"></span>
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-sky-400 rounded-full flex items-center justify-center text-[10px] text-white font-bold hotspot-glow">💡</span>
+                        <span class="text-4xl md:text-5xl">🚿</span>
+                        <span class="text-[10px] md:text-xs font-bold text-sky-700 mt-1 font-kids">浴室花洒</span>
+                    </button>
+                </div>
+
+                <!-- 交互物品：3. 燃气灶 -->
+                <div class="absolute left-[70%] top-[35%] group">
+                    <button onclick="selectItem('home_gas', this)" class="relative p-3 bg-white hover:bg-red-100 rounded-2xl shadow-md border border-red-300 transition-all transform hover:scale-110 flex flex-col items-center">
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-red-400 rounded-full animate-ping opacity-75"></span>
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-red-400 rounded-full flex items-center justify-center text-[10px] text-white font-bold hotspot-glow">💡</span>
+                        <span class="text-4xl md:text-5xl">🔥</span>
+                        <span class="text-[10px] md:text-xs font-bold text-red-700 mt-1 font-kids">燃气灶</span>
+                    </button>
+                </div>
+
+                <!-- 交互物品：4. 快递大纸箱 -->
+                <div class="absolute left-[30%] top-[65%] group">
+                    <button onclick="selectItem('home_box', this)" class="relative p-3 bg-white hover:bg-orange-100 rounded-2xl shadow-md border border-orange-300 transition-all transform hover:scale-110 flex flex-col items-center">
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-orange-400 rounded-full animate-ping opacity-75"></span>
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-orange-400 rounded-full flex items-center justify-center text-[10px] text-white font-bold hotspot-glow">💡</span>
+                        <span class="text-4xl md:text-5xl">📦</span>
+                        <span class="text-[10px] md:text-xs font-bold text-orange-700 mt-1 font-kids">废纸箱</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 场景二：🛣️ 在街道上 画卷 -->
+            <div id="scene-container-street" class="scene-content hidden relative w-full aspect-[16/9] md:aspect-[2.4/1] rounded-2xl overflow-hidden border border-emerald-100/50 bg-sky-50/20">
+                <!-- 街道背景插画 (SVG) -->
+                <svg class="absolute inset-0 w-full h-full" viewBox="0 0 800 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="800" height="350" fill="#E0F2FE" opacity="0.4"/> <!-- 天空 -->
+                    <rect y="230" width="800" height="120" fill="#94A3B8"/> <!-- 马路 -->
+                    <line x1="0" y1="290" x2="800" y2="290" stroke="#F1F5F9" stroke-width="6" stroke-dasharray="20 15"/> <!-- 马路虚线 -->
+                    <!-- 远处的树 -->
+                    <circle cx="100" cy="180" r="40" fill="#10B981" opacity="0.7"/>
+                    <circle cx="150" cy="190" r="30" fill="#059669" opacity="0.7"/>
+                    <rect x="95" y="180" width="10" height="60" fill="#78350F"/>
+                    <rect x="145" y="190" width="8" height="50" fill="#78350F"/>
+                    <!-- 远处的简易大楼 -->
+                    <rect x="650" y="80" width="100" height="150" fill="#CBD5E1" opacity="0.5"/>
+                    <rect x="670" y="100" width="20" height="20" fill="#FFFFFF" opacity="0.8"/>
+                    <rect x="710" y="100" width="20" height="20" fill="#FFFFFF" opacity="0.8"/>
+                    <rect x="670" y="140" width="20" height="20" fill="#FFFFFF" opacity="0.8"/>
+                    <rect x="710" y="140" width="20" height="20" fill="#FFFFFF" opacity="0.8"/>
+                </svg>
+
+                <!-- 交互物品：1. 新能源公交 -->
+                <div class="absolute left-[50%] top-[45%] group">
+                    <button onclick="selectItem('street_bus', this)" class="relative p-3 bg-white hover:bg-emerald-100 rounded-2xl shadow-md border border-emerald-300 transition-all transform hover:scale-110 flex flex-col items-center">
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-emerald-400 rounded-full animate-ping opacity-75"></span>
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-emerald-400 rounded-full flex items-center justify-center text-[10px] text-white font-bold hotspot-glow">💡</span>
+                        <span class="text-4xl md:text-5xl">🚌</span>
+                        <span class="text-[10px] md:text-xs font-bold text-emerald-700 mt-1 font-kids">电动公交</span>
+                    </button>
+                </div>
+
+                <!-- 交互物品：2. 太阳能路灯 -->
+                <div class="absolute left-[15%] top-[25%] group">
+                    <button onclick="selectItem('street_lamp', this)" class="relative p-3 bg-white hover:bg-yellow-100 rounded-2xl shadow-md border border-yellow-300 transition-all transform hover:scale-110 flex flex-col items-center">
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-yellow-400 rounded-full animate-ping opacity-75"></span>
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-yellow-400 rounded-full flex items-center justify-center text-[10px] text-white font-bold hotspot-glow">💡</span>
+                        <span class="text-4xl md:text-5xl">💡</span>
+                        <span class="text-[10px] md:text-xs font-bold text-yellow-700 mt-1 font-kids">太阳能灯</span>
+                    </button>
+                </div>
+
+                <!-- 交互物品：3. 分类垃圾桶 -->
+                <div class="absolute left-[33%] top-[45%] group">
+                    <button onclick="selectItem('street_bin', this)" class="relative p-3 bg-white hover:bg-blue-100 rounded-2xl shadow-md border border-blue-300 transition-all transform hover:scale-110 flex flex-col items-center">
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-blue-400 rounded-full animate-ping opacity-75"></span>
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-blue-400 rounded-full flex items-center justify-center text-[10px] text-white font-bold hotspot-glow">💡</span>
+                        <span class="text-4xl md:text-5xl">🗑️</span>
+                        <span class="text-[10px] md:text-xs font-bold text-blue-700 mt-1 font-kids">分类桶</span>
+                    </button>
+                </div>
+
+                <!-- 交互物品：4. 雨水收集下水道 -->
+                <div class="absolute right-[12%] top-[62%] group">
+                    <button onclick="selectItem('street_rain', this)" class="relative p-3 bg-white hover:bg-teal-100 rounded-2xl shadow-md border border-teal-300 transition-all transform hover:scale-110 flex flex-col items-center">
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-teal-400 rounded-full animate-ping opacity-75"></span>
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-teal-400 rounded-full flex items-center justify-center text-[10px] text-white font-bold hotspot-glow">💡</span>
+                        <span class="text-4xl md:text-5xl">🌧️</span>
+                        <span class="text-[10px] md:text-xs font-bold text-teal-700 mt-1 font-kids">雨水收集</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 场景三：🌲 在户外 画卷 -->
+            <div id="scene-container-outdoor" class="scene-content hidden relative w-full aspect-[16/9] md:aspect-[2.4/1] rounded-2xl overflow-hidden border border-emerald-100/50 bg-emerald-50/20">
+                <!-- 户外大自然背景插画 (SVG) -->
+                <svg class="absolute inset-0 w-full h-full" viewBox="0 0 800 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="800" height="350" fill="#ECFDF5" opacity="0.4"/> <!-- 浅绿背景 -->
+                    <!-- 远处的群山 -->
+                    <path d="M-50 250 L100 100 L250 250 Z" fill="#A7F3D0" opacity="0.6"/>
+                    <path d="M150 250 L300 80 L450 250 Z" fill="#6EE7B7" opacity="0.5"/>
+                    <path d="M350 250 L550 50 L750 250 Z" fill="#34D399" opacity="0.4"/>
+                    <!-- 蓝天与白云 -->
+                    <circle cx="700" cy="80" r="35" fill="#FEF08A" opacity="0.5"/> <!-- 太阳 -->
+                    <path d="M 50 80 Q 70 60 90 80 Q 110 60 130 80 L 130 95 L 50 95 Z" fill="#FFFFFF" opacity="0.9"/> <!-- 云朵 -->
+                    <!-- 地面 -->
+                    <rect y="230" width="800" height="120" fill="#059669" />
+                </svg>
+
+                <!-- 交互物品：1. 林间小溪 -->
+                <div class="absolute left-[38%] top-[55%] group">
+                    <button onclick="selectItem('outdoor_river', this)" class="relative p-3 bg-white hover:bg-cyan-100 rounded-2xl shadow-md border border-cyan-300 transition-all transform hover:scale-110 flex flex-col items-center">
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-cyan-400 rounded-full animate-ping opacity-75"></span>
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-cyan-400 rounded-full flex items-center justify-center text-[10px] text-white font-bold hotspot-glow">💡</span>
+                        <span class="text-4xl md:text-5xl">🏞️</span>
+                        <span class="text-[10px] md:text-xs font-bold text-cyan-700 mt-1 font-kids">小溪流</span>
+                    </button>
+                </div>
+
+                <!-- 交互物品：2. 风力发电机 -->
+                <div class="absolute right-[18%] top-[20%] group">
+                    <button onclick="selectItem('outdoor_wind', this)" class="relative p-3 bg-white hover:bg-violet-100 rounded-2xl shadow-md border border-violet-300 transition-all transform hover:scale-110 flex flex-col items-center">
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-violet-400 rounded-full animate-ping opacity-75"></span>
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-violet-400 rounded-full flex items-center justify-center text-[10px] text-white font-bold hotspot-glow">💡</span>
+                        <span class="text-4xl md:text-5xl">💨</span>
+                        <span class="text-[10px] md:text-xs font-bold text-violet-700 mt-1 font-kids">大风车</span>
+                    </button>
+                </div>
+
+                <!-- 交互物品：3. 泥土与落叶 -->
+                <div class="absolute left-[12%] top-[60%] group">
+                    <button onclick="selectItem('outdoor_soil', this)" class="relative p-3 bg-white hover:bg-lime-100 rounded-2xl shadow-md border border-lime-300 transition-all transform hover:scale-110 flex flex-col items-center">
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-lime-400 rounded-full animate-ping opacity-75"></span>
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-lime-400 rounded-full flex items-center justify-center text-[10px] text-white font-bold hotspot-glow">💡</span>
+                        <span class="text-4xl md:text-5xl">🍂</span>
+                        <span class="text-[10px] md:text-xs font-bold text-lime-700 mt-1 font-kids">泥土落叶</span>
+                    </button>
+                </div>
+
+                <!-- 交互物品：4. 塑料杯污染 -->
+                <div class="absolute right-[45%] top-[65%] group">
+                    <button onclick="selectItem('outdoor_plastic', this)" class="relative p-3 bg-white hover:bg-stone-200 rounded-2xl shadow-md border border-stone-300 transition-all transform hover:scale-110 flex flex-col items-center">
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-red-400 rounded-full animate-ping opacity-75"></span>
+                        <span class="absolute -top-2 -right-2 w-5 h-5 bg-red-400 rounded-full flex items-center justify-center text-[10px] text-white font-bold hotspot-glow">⚠️</span>
+                        <span class="text-4xl md:text-5xl">🥤</span>
+                        <span class="text-[10px] md:text-xs font-bold text-stone-700 mt-1 font-kids">塑料瓶</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 详细交互信息面板 (超精简科普配音版) -->
+            <div id="sandbox-info-panel" class="mt-4 bg-emerald-50/50 rounded-2xl border border-emerald-100 p-5 relative overflow-hidden">
+                <!-- 初始未点击状态 -->
+                <div id="sandbox-placeholder" class="text-center py-4">
+                    <div class="text-3xl mb-1 animate-bounce">👉</div>
+                    <h4 class="text-base font-bold text-slate-600 font-kids">点击画卷中的物品</h4>
+                    <p class="text-xs text-slate-400 mt-0.5">看看这些常见的日常能量，正等着你去收集哦！</p>
+                </div>
+
+                <!-- 选定物品内容 (精简文字设计) -->
+                <div id="sandbox-info-content" class="hidden flex flex-col md:flex-row items-center gap-4">
+                    <div class="w-20 h-20 rounded-2xl bg-white shadow-sm flex items-center justify-center text-5xl shrink-0 border border-emerald-100" id="item-icon">
+                        📺
+                    </div>
+                    <div class="flex-grow">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <h4 class="text-lg md:text-xl font-bold text-emerald-600 font-kids" id="item-title">神奇资源</h4>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full text-white" id="item-tag">能量类型</span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed font-semibold mb-2" id="item-desc">
+                            精炼科普介绍句...
+                        </p>
+                        <!-- 环保小贴士 -->
+                        <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-2.5 flex items-start gap-2">
+                            <span class="text-lg mt-0.5">💡</span>
+                            <p class="text-xs text-slate-600 font-bold" id="item-tip">
+                                绿色小秘密
+                            </p>
+                        </div>
+                        <!-- 收集能量交互按钮 -->
+                        <div class="mt-3 flex flex-col sm:flex-row items-center gap-2">
+                            <button id="collect-btn" onclick="collectResource()" class="w-full sm:w-auto bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold font-kids text-sm px-5 py-2 rounded-full shadow-md flex items-center justify-center gap-1.5 transform transition hover:scale-105 active:scale-95">
+                                <span class="animate-pulse">✨</span> <span>收集此能量并承诺节约 (+10 积分)</span>
+                            </button>
+                            <span id="collected-indicator" class="hidden text-emerald-600 font-bold font-kids text-xs flex items-center gap-1">
+                                <i class="fa-solid fa-circle-check"></i> 承诺成功！已收入环保背包中！
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 终极探险家通关彩蛋 -->
+        <div id="explorer-jackpot" class="hidden bg-gradient-to-r from-yellow-400 to-amber-500 rounded-3xl p-5 text-center text-white shadow-lg animate-wiggle relative overflow-hidden">
+            <div class="absolute -top-10 -left-10 text-8xl opacity-10">👑</div>
+            <h3 class="text-xl md:text-2xl font-bold font-kids">🎖️ 恭喜！你已集齐12项重要资源！</h3>
+            <p class="text-xs md:text-sm font-semibold mt-1 opacity-90">你成功探索了家、街道和户外全部的大自然能量与警告！你真是地球妈妈的优秀守护者！</p>
+            <span class="inline-block mt-2 bg-white text-amber-600 text-[10px] font-bold px-2.5 py-0.5 rounded-full">+50 探索积分已发放到账！</span>
+        </div>
+    </section>
+
+    <!-- 第二板块：5R 环保原则 -->
+    <section id="rules-zone" class="bg-emerald-50/50 py-12 px-4 border-y border-emerald-100">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full font-kids uppercase tracking-wider">The 5 R's Rules</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-emerald-600 font-kids flex justify-center items-center gap-2 mt-2">
+                    <span>💡</span> 绿色卫士的“5R环保原则”
+                </h2>
+                <p class="text-slate-500 mt-1 text-sm md:text-base">这是世界上最流行、最好记的五个环保绿色小魔法！</p>
+            </div>
+
+            <!-- 5R 卡片网格 -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                
+                <!-- R1: Refuse -->
+                <div class="bg-white rounded-2xl p-4 border border-emerald-100 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center text-2xl mb-3 font-bold text-red-500 font-kids">1</div>
+                    <h3 class="text-base font-bold text-red-600 font-kids mb-1">Refuse (拒绝)</h3>
+                    <p class="text-[11px] font-semibold text-slate-400 mb-1">勇敢说不</p>
+                    <p class="text-slate-600 text-xs leading-relaxed">
+                        拒绝一次性筷子和塑料袋。自己带水杯，不制造白色污染！
+                    </p>
+                </div>
+
+                <!-- R2: Reduce -->
+                <div class="bg-white rounded-2xl p-4 border border-emerald-100 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center text-2xl mb-3 font-bold text-orange-500 font-kids">2</div>
+                    <h3 class="text-base font-bold text-orange-600 font-kids mb-1">Reduce (减少)</h3>
+                    <p class="text-[11px] font-semibold text-slate-400 mb-1">绝不浪费</p>
+                    <p class="text-slate-600 text-xs leading-relaxed">
+                        随手关灯省省电，洗手把水龙头开小，实行“光盘行动”！
+                    </p>
+                </div>
+
+                <!-- R3: Reuse -->
+                <div class="bg-white rounded-2xl p-4 border border-emerald-100 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center text-2xl mb-3 font-bold text-amber-500 font-kids">3</div>
+                    <h3 class="text-base font-bold text-amber-600 font-kids mb-1">Reuse (再利用)</h3>
+                    <p class="text-[11px] font-semibold text-slate-400 mb-1">重复使用</p>
+                    <p class="text-slate-600 text-xs leading-relaxed">
+                        把空饮料瓶做成小花盆或笔筒，旧玩具可以送给需要的人！
+                    </p>
+                </div>
+
+                <!-- R4: Recycle -->
+                <div class="bg-white rounded-2xl p-4 border border-emerald-100 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-sky-100 flex items-center justify-center text-2xl mb-3 font-bold text-sky-500 font-kids">4</div>
+                    <h3 class="text-base font-bold text-sky-600 font-kids mb-1">Recycle (回收)</h3>
+                    <p class="text-[11px] font-semibold text-slate-400 mb-1">分类重生</p>
+                    <p class="text-slate-600 text-xs leading-relaxed">
+                        将纸箱、废金属和饮料瓶分类放进蓝色可回收桶，重新制造！
+                    </p>
+                </div>
+
+                <!-- R5: Rot -->
+                <div class="bg-white rounded-2xl p-4 border border-emerald-100 shadow-sm hover:shadow-md transition-all flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-2xl mb-3 font-bold text-emerald-500 font-kids">5</div>
+                    <h3 class="text-base font-bold text-emerald-600 font-kids mb-1">Rot (化泥)</h3>
+                    <p class="text-[11px] font-semibold text-slate-400 mb-1">化作春泥</p>
+                    <p class="text-slate-600 text-xs leading-relaxed">
+                        吃剩的水果皮和落叶可以发酵变成有机肥料，让大树更壮！
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 第三板块：环保行动派 -->
+    <section id="action-zone" class="py-12 px-4 max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+            <h2 class="text-2xl md:text-3xl font-bold text-emerald-600 font-kids flex justify-center items-center gap-2">
+                <span>🏃‍♂️</span> 小卫士日常环保大作战
+            </h2>
+            <p class="text-slate-500 mt-1 text-sm md:text-base">地球小卫士的每日行动宝典，其实非常简单！</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- 居家省水省电 -->
+            <div class="bg-white border border-emerald-100 rounded-3xl overflow-hidden hover:shadow-lg transition-all">
+                <div class="bg-sky-400 p-4 text-white text-center">
+                    <span class="text-4xl block mb-1">🏠</span>
+                    <h3 class="text-lg font-bold font-kids">居家节能篇</h3>
+                </div>
+                <ul class="p-5 space-y-3">
+                    <li class="flex items-start gap-2">
+                        <span class="text-sky-500 text-base">💧</span>
+                        <p class="text-slate-600 text-xs font-semibold">洗脸刷牙擦泡泡时，先把水龙头关起来。</p>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-sky-500 text-base">💡</span>
+                        <p class="text-slate-600 text-xs font-semibold">走出房间、白天屋里很亮时，主动关掉电灯。</p>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-sky-500 text-base">🥛</span>
+                        <p class="text-slate-600 text-xs font-semibold">淘米、洗菜的水，叫妈妈留下来浇花。</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 低碳绿色出行 -->
+            <div class="bg-white border border-emerald-100 rounded-3xl overflow-hidden hover:shadow-lg transition-all">
+                <div class="bg-emerald-400 p-4 text-white text-center">
+                    <span class="text-4xl block mb-1">🚲</span>
+                    <h3 class="text-lg font-bold font-kids">绿色出行篇</h3>
+                </div>
+                <ul class="p-5 space-y-3">
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-500 text-base">🚶</span>
+                        <p class="text-slate-600 text-xs font-semibold">去很近的店里，尽量走走路或骑自行车去。</p>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-500 text-base">🚌</span>
+                        <p class="text-slate-600 text-xs font-semibold">出远门和大人一起乘地铁或绿色公交车。</p>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-500 text-base">🌳</span>
+                        <p class="text-slate-600 text-xs font-semibold">爱护公园的草坪和小树，不折断树枝。</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 垃圾分类 -->
+            <div class="bg-white border border-emerald-100 rounded-3xl overflow-hidden hover:shadow-lg transition-all">
+                <div class="bg-amber-400 p-4 text-slate-800 text-center">
+                    <span class="text-4xl block mb-1">🗑️</span>
+                    <h3 class="text-lg font-bold font-kids">垃圾分类篇</h3>
+                </div>
+                <ul class="p-5 space-y-3">
+                    <li class="flex items-start gap-2">
+                        <span class="text-blue-500 text-base">🔵</span>
+                        <p class="text-slate-600 text-xs font-semibold"><strong class="text-blue-600">可回收物：</strong>硬纸箱、易拉罐、洗净的饮料塑料瓶等。</p>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-500 text-base">🟢</span>
+                        <p class="text-slate-600 text-xs font-semibold"><strong class="text-emerald-600">厨余垃圾：</strong>香蕉皮、饭菜剩饭等大自然能消化的东西。</p>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-red-500 text-base">🔴</span>
+                        <p class="text-slate-600 text-xs font-semibold"><strong class="text-red-600">有害垃圾：</strong>废旧电池、过期药丸等，千万不能乱扔。</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第四板块：趣味环保答题（互动游戏） -->
+    <section id="quiz-zone" class="bg-gradient-to-b from-emerald-50 to-emerald-100 py-12 px-4">
+        <div class="max-w-xl mx-auto bg-white rounded-3xl border border-emerald-100 p-5 shadow-xl relative">
+            <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-amber-400 border-2 border-white text-slate-800 font-bold text-base px-5 py-1.5 rounded-full font-kids shadow-md">
+                🏆 勋章大闯关
+            </div>
+
+            <div class="text-center mt-4 mb-6">
+                <p class="text-slate-500 text-xs font-bold">答对可积攒积分，冲击“终极绿色守护者”勋章！</p>
+                <div class="h-1.5 w-full bg-slate-100 rounded-full mt-3 overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 25%"></div>
+                </div>
+            </div>
+
+            <!-- 问题展示区 -->
+            <div id="quiz-container">
+                <div class="mb-4">
+                    <span class="text-[10px] bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded-full" id="quiz-num">第 1 / 4 题</span>
+                    <h3 class="text-base md:text-lg font-bold text-slate-800 font-kids mt-2" id="quiz-question">
+                        加载问题中...
+                    </h3>
+                </div>
+
+                <!-- 选项列表 -->
+                <div class="space-y-2.5" id="quiz-options"></div>
+
+                <!-- 回答反馈 -->
+                <div id="quiz-feedback" class="hidden mt-3 p-3 rounded-xl flex items-start gap-2.5">
+                    <span class="text-xl animate-bounce" id="feedback-icon">🎉</span>
+                    <div>
+                        <strong class="font-bold text-xs" id="feedback-title">回答正确！</strong>
+                        <p class="text-xs text-slate-600 mt-0.5" id="feedback-explain">解析说明...</p>
+                    </div>
+                </div>
+
+                <!-- 下一步按钮 -->
+                <div class="mt-4 flex justify-end">
+                    <button id="next-btn" onclick="nextQuestion()" class="hidden bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold font-kids px-5 py-2 rounded-full shadow-md transition-all">
+                        下一题 👉
+                    </button>
+                </div>
+            </div>
+
+            <!-- 通关结算界面 (默认隐藏) -->
+            <div id="result-container" class="hidden text-center py-6">
+                <div class="text-6xl mb-2 animate-bounce">🎖️</div>
+                <h3 class="text-2xl font-bold text-emerald-600 font-kids">恭喜通关！</h3>
+                <p class="text-sm text-slate-600 mt-1">
+                    你获得了：<span class="text-lg font-bold text-amber-500 font-kids block" id="badge-name">【初级环保小卫士】</span>
+                </p>
+                <p class="text-xs text-slate-500">最终得分是：<span class="text-emerald-600 font-bold text-sm" id="final-score">0</span> 分！</p>
+                
+                <div class="mt-4 flex justify-center gap-3">
+                    <button onclick="resetQuiz()" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold font-kids px-4 py-2 rounded-full shadow-md transition-all">
+                        🔄 重新挑战
+                    </button>
+                    <button onclick="shareLink()" class="bg-sky-400 hover:bg-sky-500 text-white text-xs font-bold font-kids px-4 py-2 rounded-full shadow-md transition-all">
+                        🔗 呼唤小伙伴
+                    </button>
+                </div>
+                <!-- 提示文字 -->
+                <p id="share-tip" class="text-[10px] text-emerald-600 font-semibold mt-2 hidden">链接已复制，快发给别的小朋友吧！</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 简易页脚 -->
+    <footer class="bg-emerald-800 text-emerald-100 py-8 px-4 text-center">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-xl font-bold font-kids mb-1">🌍 保护地球，从我做起</p>
+            <p class="text-xs text-emerald-300 max-w-sm mx-auto">
+                本网站专为小学生设计，让我们用轻松有趣的方式，一起守护蓝天、白云和绿水青山！
+            </p>
+            <hr class="border-emerald-700/50 my-4">
+            <p class="text-[10px] text-emerald-400">&copy; 2026 绿色星球小卫士科普基地. 保留所有绿色创想.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript 交互代码 -->
+    <script>
+        // --- 1. 情境下的极简科普资源数据 ---
+        const scenarioItems = {
+            // 在家中
+            home_tv: {
+                icon: "📺",
+                title: "电视机与家用电器",
+                tag: "电能能耗",
+                colorClass: "bg-amber-400",
+                desc: "开着电视和游戏机需要用到“电”。绝大多数电是烧煤炭产生的。不看电视时顺手关掉插头，就是最好的节能！",
+                tip: "关掉不看的电视并拔掉插头，一年省下的电能让一棵大树快活地生长！"
+            },
+            home_water: {
+                icon: "🚿",
+                title: "温暖的洗澡水",
+                tag: "淡水资源",
+                colorClass: "bg-sky-400",
+                desc: "洗手和洗澡的水都是宝贵的自来水。地球上的干净淡水其实非常少。擦沐浴露时随手关掉喷头，你就是省水大侠！",
+                tip: "洗澡缩短3分钟，省下的水可以让小干渴植物快乐生活好几个月！"
+            },
+            home_gas: {
+                icon: "🔥",
+                title: "厨房燃气灶",
+                tag: "化石天然气",
+                colorClass: "bg-red-400",
+                desc: "做饭用的蓝火焰是天然气，属于用一点少一点的化石燃料。煮饭、炖汤时盖好锅盖，熟得更快更省气哦！",
+                tip: "盖上锅盖烧水能节约近三分之一的天然气！"
+            },
+            home_box: {
+                icon: "📦",
+                title: "快递大纸箱",
+                tag: "森林木材资源",
+                colorClass: "bg-orange-400",
+                desc: "纸箱是由大森林里的木头做的。它可是百分百的“可回收物”。积攒起来送去回收，它就能变身新本子！",
+                tip: "回收1吨废纸箱，就能少砍伐17棵合抱粗的活生生大树！"
+            },
+            // 在街道上
+            street_bus: {
+                icon: "🚌",
+                title: "绿色电动公交车",
+                tag: "低碳环保交通",
+                colorClass: "bg-emerald-400",
+                desc: "电动公交不用烧汽油，它吸进大电池的电跑路。跑起来超级安静，而且零尾气，让城市的空气变得更香甜！",
+                tip: "坐公交出行，比每个人开私家车能减少大半的二氧化碳污染哦！"
+            },
+            street_lamp: {
+                icon: "💡",
+                title: "太阳能路灯",
+                tag: "可再生太阳能",
+                colorClass: "bg-yellow-400",
+                desc: "路灯顶部的蓝色镜板是“向日葵”！白天它努力吸收暖和的阳光，晚上变成亮堂堂的灯，照亮回家路，不用一分电！",
+                tip: "如果全国都用太阳能路灯，省下的电能让几十个城市免费亮灯一年！"
+            },
+            street_bin: {
+                icon: "🗑️",
+                title: "四色分类垃圾桶",
+                tag: "循环再造资源",
+                colorClass: "bg-blue-400",
+                desc: "分类垃圾桶是街头卫士！把饮料瓶、易拉罐等放进蓝色可回收桶，它们能去工厂“变魔术”再生，变成新衣和新杯！",
+                tip: "回收1个玻璃瓶省下的电力，能让家里一个电灯泡足足亮上4个钟头！"
+            },
+            street_rain: {
+                icon: "🌧️",
+                title: "雨水收集井",
+                tag: "雨洪水循环",
+                colorClass: "bg-teal-400",
+                desc: "下雨天雨水流进马路孔洞，会被地下的雨水箱过滤干净。收集的雨水可以用来冲刷马路和浇灌路边的漂亮鲜花！",
+                tip: "利用雨水搞卫生，帮城市每天省下了成千上万吨的自来水！"
+            },
+            // 在户外
+            outdoor_river: {
+                icon: "🏞️",
+                title: "林间清澈小溪",
+                tag: "生态水源保护",
+                colorClass: "bg-cyan-400",
+                desc: "小溪和湖泊是小鸟、青蛙和游鱼生活、喝水的美好家园。野餐或爬山时把垃圾带走，小动物们会超级感谢你！",
+                tip: "一片塑料或一节脏电池，就会让大自然的一汪纯净溪水生病好几年！"
+            },
+            outdoor_wind: {
+                icon: "💨",
+                title: "呼呼旋转的大风车",
+                tag: "清洁绿色风能",
+                colorClass: "bg-violet-400",
+                desc: "风车顶部的超级叶片依靠风力推着呼呼转，带动内部发电机疯狂发电。风是地球呼吸送给人类无穷无尽的清洁能源！",
+                tip: "多修一架大风车，天空就能多一整天漂亮的蓝天，绝不冒一缕烟！"
+            },
+            outdoor_soil: {
+                icon: "🍂",
+                title: "大树落叶与黑泥土",
+                tag: "落红化春泥",
+                colorClass: "bg-lime-400",
+                desc: "落叶在地上踩上去软绵绵，其实藏着神奇魔术。地下的微生物小细菌会把叶片吃掉，融化成春泥养分，喂给大树！",
+                tip: "大自然没有垃圾，落叶最终都会成为肥料去保护新的花朵，这就是 Rot 原则！"
+            },
+            outdoor_plastic: {
+                icon: "🥤",
+                title: "残留草地的废塑料杯",
+                tag: "白色塑料危机",
+                colorClass: "bg-stone-500",
+                desc: "糟糕，塑料杯是大自然根本消化不了的石油产物！被埋在草地下长达500年都不会烂掉，还会让土地和野鸟生病！",
+                tip: "拒绝一次性杯。去公园玩自带水杯，绝不把白色垃圾丢在大森林！"
+            }
+        };
+
+        // 已经探索收集的物品列表
+        let exploredCollection = JSON.parse(localStorage.getItem('green_hero_explored')) || {};
+        let currentActiveItemKey = null;
+
+        // --- 2. 场景切换功能 ---
+        function switchScene(sceneKey) {
+            // 切换 Tab 样式
+            document.querySelectorAll('.scene-tab').forEach(tab => {
+                tab.classList.remove('bg-emerald-500', 'text-white', 'shadow-sm');
+                tab.classList.add('text-slate-600', 'hover:bg-emerald-50');
+            });
+            const activeTab = document.getElementById(`tab-${sceneKey}`);
+            activeTab.classList.remove('text-slate-600', 'hover:bg-emerald-50');
+            activeTab.classList.add('bg-emerald-500', 'text-white', 'shadow-sm');
+
+            // 切换场景画卷
+            document.querySelectorAll('.scene-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.getElementById(`scene-container-${sceneKey}`).classList.remove('hidden');
+
+            // 刷新当前场景的收集状态标志
+            renderBadges();
+        }
+
+        // 渲染发现/已收集的标志
+        function renderBadges() {
+            Object.keys(scenarioItems).forEach(key => {
+                const btn = document.querySelector(`[onclick="selectItem('${key}', this)"]`);
+                if (btn) {
+                    const badge = btn.querySelector('.hotspot-glow');
+                    if (exploredCollection[key]) {
+                        badge.innerText = "✅";
+                        badge.className = "absolute -top-2 -right-2 w-5 h-5 bg-emerald-500 rounded-full flex items-center justify-center text-[10px] text-white font-bold hotspot-glow";
+                    } else if (key === 'outdoor_plastic') {
+                        badge.innerText = "⚠️";
+                        badge.className = "absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center text-[10px] text-white font-bold hotspot-glow";
+                    } else {
+                        badge.innerText = "💡";
+                        badge.className = "absolute -top-2 -right-2 w-5 h-5 bg-amber-400 rounded-full flex items-center justify-center text-[10px] text-white font-bold hotspot-glow";
+                    }
+                }
+            });
+
+            // 更新探索进度数值
+            const totalCount = Object.keys(scenarioItems).length;
+            const currentCount = Object.keys(exploredCollection).length;
+            document.getElementById('explorer-progress').innerText = `${currentCount}/${totalCount}`;
+
+            // 检查大奖彩蛋
+            if (currentCount === totalCount) {
+                const jackpot = document.getElementById('explorer-jackpot');
+                if (jackpot.classList.contains('hidden')) {
+                    jackpot.classList.remove('hidden');
+                    addPoints(50);
+                }
+            }
+        }
+
+        // 选择情境下的某个物品
+        function selectItem(key, element) {
+            const data = scenarioItems[key];
+            if (!data) return;
+
+            currentActiveItemKey = key;
+
+            // 隐藏占位，展示内容
+            document.getElementById('sandbox-placeholder').classList.add('hidden');
+            const infoContent = document.getElementById('sandbox-info-content');
+            infoContent.classList.remove('hidden');
+
+            // 数据渲染
+            document.getElementById('item-icon').innerText = data.icon;
+            document.getElementById('item-title').innerText = data.title;
+            document.getElementById('item-desc').innerText = data.desc;
+            document.getElementById('item-tip').innerText = data.tip;
+
+            const tagEl = document.getElementById('item-tag');
+            tagEl.innerText = data.tag;
+            tagEl.className = "text-[10px] font-bold px-2 py-0.5 rounded-full text-white " + data.colorClass;
+
+            // 控制收集按钮与承诺显示
+            const collectBtn = document.getElementById('collect-btn');
+            const collectedInd = document.getElementById('collected-indicator');
+
+            if (exploredCollection[key]) {
+                collectBtn.classList.add('hidden');
+                collectedInd.classList.remove('hidden');
+            } else {
+                collectBtn.classList.remove('hidden');
+                collectedInd.classList.add('hidden');
+                
+                // 如果是塑料污染，修改按钮话术
+                const btnSpan = collectBtn.querySelector('span:last-child');
+                if (key === 'outdoor_plastic') {
+                    btnSpan.innerText = "清理此垃圾并承诺不用一次性杯 (+10 积分)";
+                } else {
+                    btnSpan.innerText = "收集此能量并承诺节约 (+10 积分)";
+                }
+            }
+
+            // 平滑滚动至面板
+            document.getElementById('sandbox-info-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // 收集按钮事件
+        function collectResource() {
+            if (!currentActiveItemKey || exploredCollection[currentActiveItemKey]) return;
+
+            // 飘落金币/正义值能量小特效
+            createFloatParticles();
+
+            // 标记收集
+            exploredCollection[currentActiveItemKey] = true;
+            localStorage.setItem('green_hero_explored', JSON.stringify(exploredCollection));
+
+            // 更新积分
+            addPoints(10);
+
+            // 刷新面板按钮状态
+            document.getElementById('collect-btn').classList.add('hidden');
+            document.getElementById('collected-indicator').classList.remove('hidden');
+
+            // 重新刷新微章标志
+            renderBadges();
+        }
+
+        // 积分辅助函数
+        function addPoints(val) {
+            let currentScore = parseInt(document.getElementById('user-score').innerText) || 0;
+            currentScore += val;
+            document.getElementById('user-score').innerText = currentScore;
+            document.getElementById('final-score').innerText = currentScore;
+        }
+
+        // 收集特效
+        function createFloatParticles() {
+            const collectBtn = document.getElementById('collect-btn');
+            const rect = collectBtn.getBoundingClientRect();
+            
+            for (let i = 0; i < 5; i++) {
+                const particle = document.createElement('div');
+                particle.className = "fixed z-50 float-particle text-xl pointer-events-none";
+                particle.innerText = "✨";
+                
+                const randomX = rect.left + rect.width / 2 + (Math.random() - 0.5) * 60;
+                const randomY = rect.top + (Math.random() - 0.5) * 20;
+                
+                particle.style.left = `${randomX}px`;
+                particle.style.top = `${randomY}px`;
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 1200);
+            }
+        }
+
+        // --- 3. 环保问答游戏逻辑 ---
+        const quizQuestions = [
+            {
+                question: "当你在外面喝完水，空饮料瓶应该扔进哪个垃圾桶？",
+                options: [
+                    { text: "🔵 可回收物垃圾桶（蓝色）", isCorrect: true },
+                    { text: "🟢 厨余垃圾桶（绿色）", isCorrect: false },
+                    { text: "🔴 有害垃圾桶（红色）", isCorrect: false }
+                ],
+                explain: "做得好！塑料瓶是可以重新洗干净，重新回收制造新物品的，所以属于“可回收物”！"
+            },
+            {
+                question: "刷牙搓泡泡的时候，正确的省水好习惯是？",
+                options: [
+                    { text: "大开着水龙头，让水一直流", isCorrect: false },
+                    { text: "暂时关掉水龙头，刷完再开", isCorrect: true }
+                ],
+                explain: "非常正确！不刷牙时顺手关上水龙头，每次能为地球省下好大一盆纯净的淡水！"
+            },
+            {
+                question: "买东西时，最符合“Refuse (拒绝一次性)”的环保原则是？",
+                options: [
+                    { text: "每次都向收银员阿姨要塑料袋", isCorrect: false },
+                    { text: "自己携带漂亮的布袋子去超市", isCorrect: true }
+                ],
+                explain: "你真棒！自带环保布袋少买塑料袋，保护小动物不误食塑料，爱心满满！"
+            },
+            {
+                question: "下列哪一个是低碳环保又健康的出行方式？",
+                options: [
+                    { text: "去很近的店里都要爸爸开车送", isCorrect: false },
+                    { text: "骑自行车、坐公交车或者步行", isCorrect: true }
+                ],
+                explain: "步行或骑车不仅锻炼身体，而且零尾气，能让天空一整天保持纯净湛蓝！"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let selectedThisRound = false;
+
+        function loadQuestion() {
+            selectedThisRound = false;
+            const currentQuiz = quizQuestions[currentQuestionIndex];
+            
+            const progressPercent = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = progressPercent + '%';
+            document.getElementById('quiz-num').innerText = `第 ${currentQuestionIndex + 1} / ${quizQuestions.length} 题`;
+            
+            document.getElementById('quiz-question').innerText = currentQuiz.question;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            currentQuiz.options.forEach((opt, idx) => {
+                const button = document.createElement('button');
+                button.className = "quiz-option-btn w-full text-left p-3 rounded-2xl border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/50 transition-all text-xs font-bold text-slate-700 flex justify-between items-center";
+                button.innerHTML = `<span>${opt.text}</span> <span class="choice-indicator opacity-0">❓</span>`;
+                button.onclick = () => selectOption(idx, button);
+                optionsContainer.appendChild(button);
+            });
+
+            document.getElementById('quiz-feedback').className = "hidden mt-3 p-3 rounded-xl flex items-start gap-2.5";
+            document.getElementById('next-btn').classList.add('hidden');
+        }
+
+        function selectOption(index, buttonElement) {
+            if (selectedThisRound) return;
+            selectedThisRound = true;
+
+            const currentQuiz = quizQuestions[currentQuestionIndex];
+            const isCorrect = currentQuiz.options[index].isCorrect;
+
+            const allButtons = document.querySelectorAll('.quiz-option-btn');
+            allButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (currentQuiz.options[idx].isCorrect) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+                    btn.querySelector('.choice-indicator').innerText = "✅";
+                    btn.querySelector('.choice-indicator').classList.remove('opacity-0');
+                }
+            });
+
+            const feedbackEl = document.getElementById('quiz-feedback');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackExplain = document.getElementById('feedback-explain');
+
+            if (isCorrect) {
+                addPoints(25);
+                feedbackEl.className = "mt-3 p-3 rounded-xl flex items-start gap-2.5 bg-emerald-50 border border-emerald-200 text-emerald-800";
+                feedbackIcon.innerText = "🎉";
+                feedbackTitle.innerText = "答对了！你真聪明！";
+            } else {
+                buttonElement.classList.add('border-red-400', 'bg-red-50', 'text-red-800');
+                buttonElement.querySelector('.choice-indicator').innerText = "❌";
+                buttonElement.querySelector('.choice-indicator').classList.remove('opacity-0');
+
+                feedbackEl.className = "mt-3 p-3 rounded-xl flex items-start gap-2.5 bg-red-50 border border-red-200 text-red-800";
+                feedbackIcon.innerText = "🧐";
+                feedbackTitle.innerText = "哎呀，不要紧！";
+            }
+
+            feedbackExplain.innerText = currentQuiz.explain;
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            const resultContainer = document.getElementById('result-container');
+            resultContainer.classList.remove('hidden');
+
+            const finalScore = parseInt(document.getElementById('user-score').innerText) || 0;
+            document.getElementById('final-score').innerText = finalScore;
+
+            let badge = "【初级环保达人】🌱";
+            if (finalScore >= 180) {
+                badge = "【终极至尊·地球守护神】👑🌍";
+            } else if (finalScore >= 120) {
+                badge = "【特级环保小标兵】🎖️🌟";
+            } else if (finalScore >= 60) {
+                badge = "【活力环保先锋】🏃‍♂️💚";
+            }
+
+            document.getElementById('badge-name').innerText = badge;
+        }
+
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('result-container').classList.add('hidden');
+            document.getElementById('share-tip').classList.add('hidden');
+            loadQuestion();
+        }
+
+        function shareLink() {
+            const input = document.createElement('input');
+            input.value = window.location.href;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+
+            const tip = document.getElementById('share-tip');
+            tip.classList.remove('hidden');
+        }
+
+        // --- 4. 页面初始化 ---
+        window.onload = function() {
+            renderBadges();
+            loadQuestion();
+        };
+    </script>
+</body>
+</html>
